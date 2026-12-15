@@ -11,7 +11,6 @@
         <PackageTags>sdk;library;language;programming;lsp</PackageTags>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <IncludeBuildOutput>false</IncludeBuildOutput>
-        <IncludeContentInPack>false</IncludeContentInPack>
         <NoWarn>$(NoWarn);NU5128</NoWarn>
     </PropertyGroup>
     <ItemGroup>
