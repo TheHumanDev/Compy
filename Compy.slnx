@@ -1,6 +1,9 @@
-﻿<Solution>
+<Solution>
     <Folder Name="/Compy/">
         <Project Path="Compy/Compy.csproj" />
+    </Folder>
+    <Folder Name="/Compy.CLI/">
+        <Project Path="Compy.CLI/Compy.CLI.csproj" />
     </Folder>
     <Folder Name="/Compy.Testing/">
         <Project Path="Compy.Testing/Compy.Testing.csproj" />
