@@ -19,7 +19,7 @@ public sealed class CommandHost
         this.logger = logger;
     }
 
-    public async Task Launch(string[] initialArgs)
+    public async Task<int> Launch(string[] initialArgs)
     {
         if (initialArgs is null
             || initialArgs.Length == 0
@@ -68,8 +68,14 @@ public sealed class CommandHost
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(result.ErrorType.Message);
                 Console.ForegroundColor = previousColor;
+
+                return result.ErrorType.Code;
             }
+
+            return 0;
         }
+
+        return 0;
     }
 
     private static Task<IReadOnlyDictionary<string, string>> GetCommandEnvironmentVariables(ICLICommand commandService)

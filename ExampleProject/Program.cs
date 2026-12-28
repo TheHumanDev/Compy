@@ -7,7 +7,7 @@ namespace ExampleProject;
 
 internal static class Program
 {
-    private static async Task Main(string[] args)
+    private static async Task<int> Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
         ServiceCollection services = new();
@@ -20,7 +20,7 @@ internal static class Program
         CommandHost host = new(provider, NullLogger.Instance);
 
 #pragma warning disable CA2007 // Consider calling ConfigureAwait on the awaited task
-        await host.Launch(args);
+        return await host.Launch(args);
 #pragma warning restore CA2007 // Consider calling ConfigureAwait on the awaited task
     }
 }
