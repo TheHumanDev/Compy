@@ -18,7 +18,7 @@ public static class IServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddKeyedTransientStrict<TInterface, TImplementation>(this IServiceCollection services, object serviceKey) where TImplementation : class, TInterface, new()
+    public static IServiceCollection AddKeyedTransientStrict<TInterface, TImplementation>(this IServiceCollection services, object serviceKey) where TImplementation : class, TInterface
     where TInterface : class
     {
         ArgumentNullException.ThrowIfNull(services);
