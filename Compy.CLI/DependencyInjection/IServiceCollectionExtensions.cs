@@ -24,24 +24,23 @@ public static class IServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(serviceKey);
 
-        services.ThrowIfKeyedServiceExists<TInterface, TImplementation>(serviceKey);
+        services.ThrowIfKeyedServiceExists<TInterface>(serviceKey);
         return services.AddKeyedTransient<TInterface, TImplementation>(serviceKey);
     }
 
-    public static void ThrowIfKeyedServiceExists<TInterface, TImplementation>(this IServiceCollection services, object serviceKey) where TImplementation : TInterface, new()
+    public static void ThrowIfKeyedServiceExists<TService>(this IServiceCollection services, object serviceKey) where TService : class
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(serviceKey);
 
         bool exists = services.Any(d =>
             d.IsKeyedService &&
-            d.ServiceType == typeof(TImplementation) &&
-            d.ImplementationType == typeof(TInterface) &&
+            d.ServiceType == typeof(TService) &&
             Equals(d.ServiceKey, serviceKey));
 
         if (exists)
         {
-            throw new InvalidOperationException($"A keyed service of type \"{typeof(TImplementation).FullName}\" with key \"{serviceKey}\" is already registered.");
+            throw new InvalidOperationException($"A keyed service of type \"{typeof(TService).FullName}\" with key \"{serviceKey}\" is already registered.");
         }
     }
 }
