@@ -19,11 +19,6 @@ internal sealed class CompyCLIConfiguration(IServiceCollection services) : IComp
 
         foreach (string key in keys)
         {
-            if (string.IsNullOrWhiteSpace(key))
-            {
-                throw new InvalidOperationException("Command names and aliases cannot be empty.");
-            }
-
             if (!uniqueKeys.Add(key))
             {
                 throw new InvalidOperationException($"Duplicate command identifier \"{key}\".");

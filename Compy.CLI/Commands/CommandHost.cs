@@ -99,6 +99,11 @@ public sealed class CommandHost
     {
         string command = args[0];
 
+        if (string.IsNullOrWhiteSpace(command))
+        {
+            return CommandExecutionResult.FromFailure(new CLIError("Unknown Command", 1, "A command name must be specified."));
+        }
+
         string[] commandArgs = args[1..];
 
         ICLICommand? commandService = this.serviceProvider.GetKeyedService<ICLICommand>(CommandIdentifier.Normalize(command));

@@ -1,18 +1,35 @@
-﻿namespace Compy.CLI.Commands;
+﻿using System.Collections.ObjectModel;
+
+namespace Compy.CLI.Commands;
 
 internal sealed class HelpCommand : ICLICommand
 {
-    public string Name => throw new NotImplementedException();
+    /// <inheritdoc />
+    public string Name { get; } = "help";
 
-    public IReadOnlyList<string> Aliases => throw new NotImplementedException();
+    /// <inheritdoc />
+    public IReadOnlyList<string> Aliases { get; } = new ReadOnlyCollection<string>(["?"]);
 
-    public string Description => throw new NotImplementedException();
+    /// <inheritdoc />
+    public string Description { get; } = "Lists available commands; Describes commands and their usage.";
 
-    public IReadOnlyList<CommandParameter> Parameters => throw new NotImplementedException();
+    /// <inheritdoc />
+    public IReadOnlyList<CommandParameter> Parameters { get; } = new ReadOnlyCollection<CommandParameter>(
+    [
+        new("CommandName", false, "The name of the command to give help information for.")
+    ]);
 
-    public IReadOnlyList<string> EnvironmentVariables => throw new NotImplementedException();
+    /// <inheritdoc />
+    public IReadOnlyList<string> EnvironmentVariables { get; } = new ReadOnlyCollection<string>([]);
 
-    public bool AllowsUnnamedParameter => throw new NotImplementedException();
+    /// <inheritdoc />
+    public bool AllowsUnnamedParameter { get; } = true;
 
-    public Task<CommandExecutionResult> Execute(ICommandContext context) => throw new NotImplementedException();
+    /// <inheritdoc />
+    public Task<CommandExecutionResult> Execute(ICommandContext context)
+    {
+        // TODO: Emit available commands here.
+
+        return Task.FromResult(CommandExecutionResult.FromSuccess());
+    }
 }
