@@ -14,6 +14,7 @@ public static class IServiceCollectionExtensions
 
         services.AddScoped<ICommandContext, CompyCommandContext>();
         services.TryAddSingleton<ICLIConsole, CLIConsole>();
+        services.TryAddSingleton<ICommandInputParser, CommandInputParser>();
         services.AddKeyedTransient<ICLICommand, HelpCommand>("help");
         CompyCLIConfiguration configuration = new(services);
         config(configuration);

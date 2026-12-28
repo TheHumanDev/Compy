@@ -12,15 +12,18 @@ public sealed class CommandHost
     private readonly IServiceProvider serviceProvider;
     private readonly ILogger logger;
     private readonly ICLIConsole console;
-    public CommandHost(IServiceProvider serviceProvider, ILogger logger, ICLIConsole console)
+    private readonly ICommandInputParser parser;
+    public CommandHost(IServiceProvider serviceProvider, ILogger logger, ICLIConsole console, ICommandInputParser parser)
     {
         ArgumentNullException.ThrowIfNull(serviceProvider);
         ArgumentNullException.ThrowIfNull(logger);
         ArgumentNullException.ThrowIfNull(console);
+        ArgumentNullException.ThrowIfNull(parser);
 
         this.serviceProvider = serviceProvider;
         this.logger = logger;
         this.console = console;
+        this.parser = parser;
     }
 
     public async Task<int> Launch(string[] initialArgs)
@@ -107,7 +110,7 @@ public sealed class CommandHost
 
         IReadOnlyDictionary<string, string> environmentVariables = await GetCommandEnvironmentVariables(commandService).ConfigureAwait(false);
 
-        CommandInputParseResult parseResult = await this.TryCreateContextFromRawInput(commandService, commandArgs, environmentVariables).ConfigureAwait(false);
+        CommandInputParseResult parseResult = this.parser.Parse(commandService, commandArgs, environmentVariables, this.logger);
 
         if (!parseResult.Success)
         {
@@ -115,75 +118,5 @@ public sealed class CommandHost
         }
 
         return await commandService.Execute(parseResult.ParsedContext).ConfigureAwait(false);
-    }
-
-    private Task<CommandInputParseResult> TryCreateContextFromRawInput(ICLICommand commandService, string[] args, IReadOnlyDictionary<string, string> environmentVariables)
-    {
-        Dictionary<string, string> arguments = [with(StringComparer.OrdinalIgnoreCase)];
-
-        HashSet<string> flags = [with(StringComparer.OrdinalIgnoreCase)];
-
-        string? key = null;
-
-        bool isFirstArgument = true;
-
-        string? rawInput = null;
-
-        foreach (string arg in args)
-        {
-            if (key is not null)
-            {
-                arguments[key] = arg;
-                key = null;
-                isFirstArgument = false;
-                continue;
-            }
-
-            if (arg.StartsWith("--", StringComparison.Ordinal))
-            {
-                key = arg[2..];
-
-                if (!commandService.Parameters.Any(parameter => parameter.Name.Equals(key, StringComparison.OrdinalIgnoreCase) && !parameter.IsFlag))
-                {
-                    return Task.FromResult(CommandInputParseResult.FromFailure(new CLIError("Invalid Parameter Syntax", 2, $"Invalid key \"{arg}\".")));
-                }
-
-                isFirstArgument = false;
-                continue;
-            }
-            else if (arg.StartsWith('-', StringComparison.Ordinal))
-            {
-                string flag = arg[1..];
-
-                flags.Add(flag);
-
-                if (!commandService.Parameters.Any(argument => argument.Name.Equals(flag, StringComparison.OrdinalIgnoreCase) && argument.IsFlag))
-                {
-                    return Task.FromResult(CommandInputParseResult.FromFailure(new CLIError("Invalid Parameter Syntax", 2, $"Invalid flag \"{arg}\".")));
-                }
-
-                isFirstArgument = false;
-                continue;
-            }
-            else
-            {
-                if (isFirstArgument && commandService.AllowsUnnamedParameter)
-                {
-                    rawInput = arg;
-                    isFirstArgument = false;
-                }
-                else
-                {
-                    return Task.FromResult(CommandInputParseResult.FromFailure(new CLIError("Invalid Parameter Syntax", 2, $"Invalid parameter {arg} with no key specified. Please use key value pairs (--key \"value\") or flags (-debug).")));
-                }
-            }
-        }
-
-        if (key is not null)
-        {
-            return Task.FromResult(CommandInputParseResult.FromFailure(new CLIError("Invalid Parameter Syntax", 2, $"Missing value for parameter \"--{key}\".")));
-        }
-
-        return Task.FromResult(CommandInputParseResult.FromSuccess(new CompyCommandContext(this.logger, arguments, flags, environmentVariables, rawInput)));
     }
 }
