@@ -37,7 +37,7 @@ public sealed class CommandHost
 
                 initialArgs = [.. CommandLineParser.SplitCommandLine(input)];
 
-                if (initialArgs is null || initialArgs.Length == 0 || initialArgs.All(static x => string.IsNullOrWhiteSpace(x)))
+                if (initialArgs.Length == 0 || initialArgs.All(static x => string.IsNullOrWhiteSpace(x)))
                 {
                     continue;
                 }
