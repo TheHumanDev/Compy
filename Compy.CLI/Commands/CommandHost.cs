@@ -28,7 +28,14 @@ public sealed class CommandHost
             while (true)
             {
                 Console.Write("> ");
-                initialArgs = [.. CommandLineParser.SplitCommandLine(Console.ReadLine() ?? string.Empty)];
+                string? input = Console.ReadLine();
+
+                if (input is null)
+                {
+                    break;
+                }
+
+                initialArgs = [.. CommandLineParser.SplitCommandLine(input)];
 
                 if (initialArgs is null || initialArgs.Length == 0 || initialArgs.All(static x => string.IsNullOrWhiteSpace(x)))
                 {
