@@ -12,7 +12,6 @@ public static class IServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(config);
 
-        services.AddScoped<ICommandContext, CompyCommandContext>();
         services.TryAddSingleton<ICLIConsole, CLIConsole>();
         services.TryAddSingleton<ICommandInputParser, CommandInputParser>();
         services.AddKeyedTransient<ICLICommand, HelpCommand>("help");
