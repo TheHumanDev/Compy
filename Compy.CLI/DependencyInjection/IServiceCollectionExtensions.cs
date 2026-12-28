@@ -1,5 +1,7 @@
 ﻿using Compy.CLI.Commands;
+using Compy.CLI.IO;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Compy.CLI.DependencyInjection;
 
@@ -11,6 +13,7 @@ public static class IServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(config);
 
         services.AddScoped<ICommandContext, CompyCommandContext>();
+        services.TryAddSingleton<ICLIConsole, CLIConsole>();
         services.AddKeyedTransient<ICLICommand, HelpCommand>("help");
         CompyCLIConfiguration configuration = new(services);
         config(configuration);
