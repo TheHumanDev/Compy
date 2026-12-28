@@ -257,3 +257,6 @@ dotnet_diagnostic.CA1720.severity = none
 
 # Performance is a concern in a compiler, but sometimes lists are supposed to be immutable over performance optimization.
 dotnet_diagnostic.CA1859.severity = none
+
+# I don't need a const for a simple terminal prefix.
+dotnet_diagnostic.CA1303.severity = none
