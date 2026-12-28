@@ -8,4 +8,7 @@
     <Folder Name="/Compy.Testing/">
         <Project Path="Compy.Testing/Compy.Testing.csproj" />
     </Folder>
+    <Folder Name="/ExampleProject/">
+        <Project Path="ExampleProject/ExampleProject.csproj" />
+    </Folder>
 </Solution>

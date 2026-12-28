@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Compy: Example Project",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build: solution",
+            "program": "${workspaceFolder}/ExampleProject/bin/Debug/net11.0/ExampleProject.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/ExampleProject",
+            "console": "externalTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}

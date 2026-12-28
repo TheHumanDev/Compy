@@ -17,4 +17,7 @@
     <ItemGroup>
         <None Include="../Compy.png" Pack="true" PackagePath="\" />
     </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="System.CommandLine" Version="3.0.1" />
+    </ItemGroup>
 </Project>
