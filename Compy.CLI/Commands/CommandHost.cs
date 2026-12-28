@@ -101,7 +101,7 @@ public sealed class CommandHost
 
         string[] commandArgs = args[1..];
 
-        ICLICommand? commandService = this.serviceProvider.GetKeyedService<ICLICommand>(command);
+        ICLICommand? commandService = this.serviceProvider.GetKeyedService<ICLICommand>(CommandIdentifier.Normalize(command));
 
         if (commandService is null)
         {
