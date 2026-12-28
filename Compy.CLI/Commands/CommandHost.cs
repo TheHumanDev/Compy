@@ -163,6 +163,11 @@ public sealed class CommandHost
             }
         }
 
+        if (key is not null)
+        {
+            return Task.FromResult(CommandInputParseResult.FromFailure(new CLIError("Invalid Parameter Syntax", 2, $"Missing value for parameter \"--{key}\".")));
+        }
+
         return Task.FromResult(CommandInputParseResult.FromSuccess(new CompyCommandContext(this.logger, arguments, flags, environmentVariables, rawInput)));
     }
 }
