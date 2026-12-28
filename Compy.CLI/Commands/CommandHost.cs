@@ -44,6 +44,11 @@ public sealed class CommandHost
 
                 CommandExecutionResult result = await this.RunCommand(initialArgs).ConfigureAwait(false);
 
+                if (result.ShouldTerminate)
+                {
+                    break;
+                }
+
                 if (!result.Success)
                 {
                     ConsoleColor previousColor = Console.ForegroundColor;

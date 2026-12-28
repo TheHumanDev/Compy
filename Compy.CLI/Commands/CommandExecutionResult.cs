@@ -25,6 +25,23 @@ public sealed class CommandExecutionResult
     public CLIError? ErrorType { get; init; }
 
     /// <summary>
+    /// Whether the shell should terminate after command execution.
+    /// </summary>
+    public bool ShouldTerminate { get; private init; }
+
+    /// <summary>
+    /// Creates a successful <see cref="CommandExecutionResult" /> that requests termination of the shell.
+    /// </summary>
+    /// <returns>
+    /// The new <see cref="CommandExecutionResult" />.
+    /// </returns>
+    public static CommandExecutionResult FromTermination() => new()
+    {
+        Success = true,
+        ShouldTerminate = true
+    };
+
+    /// <summary>
     /// Creates a successful <see cref="CommandExecutionResult" />.
     /// </summary>
     /// <returns>
