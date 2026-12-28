@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.CommandLine.Parsing;
 using Compy.CLI.Diagnostics;
+using Compy.CLI.IO;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -10,13 +11,16 @@ public sealed class CommandHost
 {
     private readonly IServiceProvider serviceProvider;
     private readonly ILogger logger;
-    public CommandHost(IServiceProvider serviceProvider, ILogger logger)
+    private readonly ICLIConsole console;
+    public CommandHost(IServiceProvider serviceProvider, ILogger logger, ICLIConsole console)
     {
         ArgumentNullException.ThrowIfNull(serviceProvider);
         ArgumentNullException.ThrowIfNull(logger);
+        ArgumentNullException.ThrowIfNull(console);
 
         this.serviceProvider = serviceProvider;
         this.logger = logger;
+        this.console = console;
     }
 
     public async Task<int> Launch(string[] initialArgs)
@@ -27,8 +31,8 @@ public sealed class CommandHost
         {
             while (true)
             {
-                Console.Write("> ");
-                string? input = Console.ReadLine();
+                this.console.Write("> ");
+                string? input = this.console.ReadLine();
 
                 if (input is null)
                 {
@@ -51,10 +55,7 @@ public sealed class CommandHost
 
                 if (!result.Success)
                 {
-                    ConsoleColor previousColor = Console.ForegroundColor;
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine(result.ErrorType.Message);
-                    Console.ForegroundColor = previousColor;
+                    this.console.WriteError(result.ErrorType.Message);
                 }
             }
         }
@@ -64,10 +65,7 @@ public sealed class CommandHost
 
             if (!result.Success)
             {
-                ConsoleColor previousColor = Console.ForegroundColor;
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine(result.ErrorType.Message);
-                Console.ForegroundColor = previousColor;
+                this.console.WriteError(result.ErrorType.Message);
 
                 return result.ErrorType.Code;
             }

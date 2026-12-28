@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using Compy.CLI.Commands;
+using Compy.CLI.IO;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -17,7 +18,7 @@ internal static class Program
             ValidateOnBuild = true
         });
 
-        CommandHost host = new(provider, NullLogger.Instance);
+        CommandHost host = new(provider, NullLogger.Instance, new CLIConsole());
 
 #pragma warning disable CA2007 // Consider calling ConfigureAwait on the awaited task
         return await host.Launch(args);
